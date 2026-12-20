@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS Bottle_Order_list (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  booking_ref TEXT UNIQUE NOT NULL,
+  brand_name TEXT NOT NULL,
+  contact_name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  email TEXT NOT NULL,
+  category TEXT NOT NULL,
+  distribution_zones TEXT NOT NULL,
+  plan_id TEXT NOT NULL DEFAULT 'full-wrap',
+  plan_name TEXT NOT NULL DEFAULT 'Whole Bottle Plan (Whole bottle)',
+  bottles INTEGER NOT NULL,
+  rate_per_bottle INTEGER NOT NULL,
+  total_payable INTEGER NOT NULL,
+  offer_headline TEXT,
+  qr_target TEXT,
+  merchant_upi_id TEXT NOT NULL,
+  payee_upi_id TEXT NOT NULL,
+  transaction_id TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

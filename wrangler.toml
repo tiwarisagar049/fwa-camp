@@ -1,0 +1,14 @@
+name = "fwa-adworks-client-portal"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fwa-orders-db"
+database_id = "82baa99c-aa7f-4b4a-8f4d-fa579514beb4"
