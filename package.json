@@ -8,11 +8,7 @@
     "server": "node --experimental-sqlite server/index.js",
     "start": "node --experimental-sqlite server/index.js",
     "build": "vite build",
-    "preview": "vite preview",
-    "cf:dev": "npx wrangler dev",
-    "cf:deploy": "npm run build && npx wrangler deploy",
-    "db:migrate:local": "npx wrangler d1 execute fwa-orders-db --local --file=./schema.sql",
-    "db:migrate:remote": "npx wrangler d1 execute fwa-orders-db --remote --file=./schema.sql"
+    "preview": "vite preview"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
