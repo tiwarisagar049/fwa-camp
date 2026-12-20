@@ -1,19 +1,69 @@
-import React from 'react';
-import { TrendingUp, Sparkles, QrCode, ShieldCheck, Calendar, ArrowRight } from 'lucide-react';
-import { SUBSCRIPTION_PLANS } from '../data/campaignData';
+import React, { useState, useEffect } from 'react';
+import { TrendingUp, Sparkles, QrCode, ShieldCheck, Calendar, ArrowRight, Gift } from 'lucide-react';
+import { GST_NUMBER, SUBSCRIPTION_PLANS } from '../data/campaignData';
+
+const CHRISTMAS_LAUNCH = new Date('2026-12-25T00:00:00+05:30').getTime();
+const NEW_YEAR_2027 = new Date('2027-01-01T00:00:00+05:30').getTime();
+
+function getCountdown() {
+  const now = Date.now();
+  let label = 'Christmas Campaign Starts In';
+  let target = CHRISTMAS_LAUNCH;
+
+  if (now >= CHRISTMAS_LAUNCH && now < NEW_YEAR_2027) {
+    label = 'Campaign Live • New Year 2027 In';
+    target = NEW_YEAR_2027;
+  } else if (now >= NEW_YEAR_2027) {
+    return null;
+  }
+
+  const diff = Math.max(0, target - now);
+  return {
+    label,
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff % 86400000) / 3600000),
+    minutes: Math.floor((diff % 3600000) / 60000),
+    seconds: Math.floor((diff % 60000) / 1000),
+  };
+}
 
 export default function HeroSection({ selectedPlan, onSelectPlan }) {
+  const [countdown, setCountdown] = useState(getCountdown);
+
+  useEffect(() => {
+    const id = setInterval(() => setCountdown(getCountdown()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section className="card hero-card">
-      <div>
-        <div className="pill pill-emerald">
+      <div className="hero-ornament" aria-hidden="true" />
+      <Sparkles size={46} className="hero-star-mark" aria-hidden="true" />
+
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <div className="pill festive-pill">
           <Calendar size={14} />
-          <span>Year-End Peak Rush: Dec 25 – Dec 31 • Lucknow</span>
+          <span>Christmas &amp; New Year Peak: Dec 25 – Dec 31 • Lucknow</span>
         </div>
 
         <h1 className="hero-title">
-          Turn Every <span className="text-cyan">₹{selectedPlan.rate} Bottle</span> Into a High-Converting Brand Salesperson
+          Turn Every <span className="text-cyan">₹{selectedPlan.rate} Bottle</span> Into a Festive Brand Salesperson
         </h1>
+
+        {countdown && (
+          <div className="countdown-strip" aria-live="polite">
+            <span className="countdown-label">
+              <Gift size={15} color="var(--rose)" />
+              <span>{countdown.label}</span>
+            </span>
+            <div className="countdown-units tabular-nums">
+              <div className="countdown-box">{String(countdown.days).padStart(2, '0')}<span>Days</span></div>
+              <div className="countdown-box">{String(countdown.hours).padStart(2, '0')}<span>Hrs</span></div>
+              <div className="countdown-box">{String(countdown.minutes).padStart(2, '0')}<span>Min</span></div>
+              <div className="countdown-box">{String(countdown.seconds).padStart(2, '0')}<span>Sec</span></div>
+            </div>
+          </div>
+        )}
 
         <p className="hero-desc">
           Between <strong>December 25 and December 31</strong>, Lucknow experiences its biggest outdoor shopping,
@@ -72,6 +122,13 @@ export default function HeroSection({ selectedPlan, onSelectPlan }) {
             <span>Reserve Dec 25–31 Slot</span>
             <ArrowRight size={16} />
           </a>
+        </div>
+
+        <div style={{ marginTop: 14 }}>
+          <span className="pill pill-cyan tabular-nums" style={{ fontSize: 11.5 }}>
+            <ShieldCheck size={14} />
+            <span>GST Registered • GSTIN: {GST_NUMBER}</span>
+          </span>
         </div>
       </div>
 

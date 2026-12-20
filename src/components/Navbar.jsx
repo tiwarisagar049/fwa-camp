@@ -1,7 +1,7 @@
 import React from 'react';
-import { Droplets, Sun, Moon, ArrowRight } from 'lucide-react';
+import { Droplets, ArrowRight } from 'lucide-react';
 
-export default function Navbar({ darkMode, onToggleTheme }) {
+export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
@@ -11,7 +11,7 @@ export default function Navbar({ darkMode, onToggleTheme }) {
           </div>
           <div>
             <div className="brand-title">FWA AdWorks</div>
-            <div className="brand-sub">Lucknow Hyperlocal Bottle Media</div>
+            <div className="brand-sub">Christmas &amp; New Year Edition • Lucknow</div>
           </div>
         </a>
 
@@ -23,15 +23,6 @@ export default function Navbar({ darkMode, onToggleTheme }) {
         </nav>
 
         <div className="nav-actions">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label="Toggle Light/Dark Mode"
-            className="btn-icon"
-          >
-            {darkMode ? <Sun size={16} color="#fbbf24" /> : <Moon size={16} />}
-          </button>
-
           <a href="#order-form" className="btn btn-primary">
             <span>Book From ₹5/Bottle</span>
             <ArrowRight size={14} />

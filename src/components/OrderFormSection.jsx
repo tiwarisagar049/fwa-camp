@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { SUBSCRIPTION_PLANS, PEAK_ZONES, INDUSTRY_BENEFITS } from '../data/campaignData';
+import { GST_NUMBER, SUBSCRIPTION_PLANS, PEAK_ZONES, INDUSTRY_BENEFITS } from '../data/campaignData';
 
 const MERCHANT_UPI_ID = 'tiwarisagar049@okicici';
 
@@ -18,15 +18,12 @@ export default function OrderFormSection({
   onBottlesChange,
   brandName,
   onBrandNameChange,
-  offerHeadline,
-  onOfferHeadlineChange,
 }) {
   const [contactName, setContactName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [category, setCategory] = useState(INDUSTRY_BENEFITS[0].label);
   const [selectedZones, setSelectedZones] = useState([PEAK_ZONES[0].name]);
-  const [qrTarget, setQrTarget] = useState('');
 
   const [payeeUpiId, setPayeeUpiId] = useState('');
   const [transactionId, setTransactionId] = useState('');
@@ -78,8 +75,6 @@ export default function OrderFormSection({
           selectedZones,
           planId: selectedPlan.id,
           bottles,
-          offerHeadline,
-          qrTarget,
           payeeUpiId,
           transactionId,
         }),
@@ -103,6 +98,7 @@ export default function OrderFormSection({
   const handleDownloadReceipt = () => {
     const lines = [
       'FWA ADWORKS — CAMPAIGN BOOKING SUMMARY',
+      `GSTIN: ${GST_NUMBER}`,
       '===============================================',
       `Booking Ref    : ${bookingRef}`,
       `Brand Name     : ${brandName}`,
@@ -114,11 +110,10 @@ export default function OrderFormSection({
       `Plan           : ${selectedPlan.name} (${selectedPlan.coverage})`,
       `Quantity       : ${bottles} bottles @ ₹${ratePerBottle}/bottle`,
       `Total Payable  : ₹${totalPayable.toLocaleString('en-IN')}`,
-      `Offer Text     : ${offerHeadline || 'Not specified'}`,
-      `QR Link        : ${qrTarget || 'Not specified'}`,
       `Paid To UPI ID : ${MERCHANT_UPI_ID}`,
       `Payee UPI ID   : ${payeeUpiId.trim()}`,
       `Transaction ID : ${transactionId.trim()}`,
+      'Status         : Received — we will reach out within 24 hrs.',
       '===============================================',
     ].join('\n');
 
@@ -148,6 +143,12 @@ export default function OrderFormSection({
           Choose a plan (<strong style={{ color: 'var(--text)' }}>₹5/bottle</strong> for 1 of 4 faces or <strong style={{ color: 'var(--text)' }}>₹18/bottle</strong> for whole bottle) and quantity. Pay to the UPI ID below, then enter your <strong style={{ color: 'var(--text)' }}>UPI ID</strong> and <strong style={{ color: 'var(--text)' }}>Transaction ID</strong> to confirm your booking.
         </p>
         <div className="text-rose" style={{ fontSize: 12, fontWeight: 600, marginTop: 8 }}>* Required field</div>
+        <div style={{ marginTop: 10 }}>
+          <span className="pill pill-cyan tabular-nums" style={{ fontSize: 11.5 }}>
+            <ShieldCheck size={14} />
+            <span>Verified GST Registered • GSTIN: {GST_NUMBER}</span>
+          </span>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -336,41 +337,11 @@ export default function OrderFormSection({
           </div>
         </div>
 
-        {/* Q8 & Q9 */}
-        <div className="card gf-card grid-2">
-          <div>
-            <label htmlFor="form-offer" className="gf-label">
-              8. Offer / Headline for Your Bottle
-            </label>
-            <input
-              id="form-offer"
-              type="text"
-              value={offerHeadline}
-              onChange={(e) => onOfferHeadlineChange(e.target.value)}
-              placeholder="e.g., Show Bottle for 15% OFF / Free Trial"
-              className="input"
-            />
-          </div>
-          <div>
-            <label htmlFor="form-qr" className="gf-label">
-              9. QR Destination (WhatsApp / Map / Website)
-            </label>
-            <input
-              id="form-qr"
-              type="text"
-              value={qrTarget}
-              onChange={(e) => setQrTarget(e.target.value)}
-              placeholder="https://wa.me/91... or website link"
-              className="input"
-            />
-          </div>
-        </div>
-
-        {/* Q10: Hardcoded UPI ID Box */}
+        {/* Q8: Hardcoded UPI ID Box */}
         <div className="card gf-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
             <div>
-              <div style={{ fontSize: 14, fontWeight: 700 }}>10. Pay via UPI</div>
+              <div style={{ fontSize: 14, fontWeight: 700 }}>8. Pay via UPI</div>
               <div className="text-muted" style={{ fontSize: 12 }}>
                 Send <strong style={{ color: 'var(--text)' }}>₹{totalPayable.toLocaleString('en-IN')}</strong> to this UPI ID, then fill in your payment details below.
               </div>
@@ -392,11 +363,11 @@ export default function OrderFormSection({
           </div>
         </div>
 
-        {/* Q11 & Q12: Payee UPI ID & Transaction ID */}
+        {/* Q9 & Q10: Payee UPI ID & Transaction ID */}
         <div className="card gf-card grid-2">
           <div>
             <label htmlFor="form-payee-upi" className="gf-label">
-              11. UPI ID of Payee <span className="text-rose">*</span>
+              9. UPI ID of Payee <span className="text-rose">*</span>
             </label>
             <input
               id="form-payee-upi"
@@ -410,7 +381,7 @@ export default function OrderFormSection({
           </div>
           <div>
             <label htmlFor="form-txn-id" className="gf-label">
-              12. Transaction ID of Payee <span className="text-rose">*</span>
+              10. Transaction ID of Payee <span className="text-rose">*</span>
             </label>
             <input
               id="form-txn-id"
@@ -488,6 +459,10 @@ export default function OrderFormSection({
                 <span className="text-muted">Transaction ID:</span>
                 <strong className="tabular-nums" style={{ wordBreak: 'break-all', textAlign: 'right' }}>{transactionId.trim()}</strong>
               </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <span className="text-muted">GSTIN:</span>
+                <strong className="tabular-nums" style={{ textAlign: 'right' }}>{GST_NUMBER}</strong>
+              </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 14 }}>
                 <strong>Total Payable:</strong>
                 <strong className="text-emerald tabular-nums">₹{totalPayable.toLocaleString('en-IN')}</strong>
@@ -504,7 +479,7 @@ export default function OrderFormSection({
                   Reference ID: <strong className="tabular-nums">{bookingRef}</strong>
                 </div>
                 <div className="text-muted">
-                  {bottles.toLocaleString('en-IN')} bottles requested for Dec 25–31 across {selectedZones.length} Lucknow zone(s). We will verify your transaction ID and confirm shortly.
+                  {bottles.toLocaleString('en-IN')} bottles requested for Dec 25–31 across {selectedZones.length} Lucknow zone(s). We will verify your transaction ID and reach out to you within 24 hrs to confirm your slot.
                 </div>
               </div>
 
