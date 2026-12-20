@@ -1,3 +1,5 @@
+export const GST_NUMBER = '09DSEPM1712E1Z0';
+
 export const SUBSCRIPTION_PLANS = [
   {
     id: 'single-face',
